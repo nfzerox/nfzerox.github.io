@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Download compatible Apple apps for Virtual Intel Mac.">
+  <title>Download apps</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      font-synthesis: none;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: #1d1d1f;
+      background: #fff;
+      font-size: 17px;
+      line-height: 1.47;
+    }
+
+    main {
+      width: min(980px, calc(100% - 44px));
+      margin: 0 auto;
+      padding: 48px 0 72px;
+    }
+
+    article {
+      width: min(100%, 760px);
+      margin: 0 auto;
+    }
+
+    .version-nav {
+      display: flex;
+      gap: 2px;
+      overflow-x: auto;
+      width: max-content;
+      max-width: 100%;
+      margin-bottom: 28px;
+      padding: 2px;
+      border-radius: 9px;
+      background: #e8e8ed;
+      scrollbar-width: none;
+    }
+
+    .version-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .version-link {
+      flex: 0 0 auto;
+      min-width: 55px;
+      padding: 7px 10px;
+      border-radius: 7px;
+      color: #1d1d1f;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.2;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .version-link:hover {
+      background: rgb(255 255 255 / 55%);
+      text-decoration: none;
+    }
+
+    .version-link[aria-current="page"] {
+      background: #fff;
+      box-shadow: 0 1px 4px rgb(0 0 0 / 16%);
+    }
+
+    h2 {
+      margin: 44px 0 28px;
+      font-size: 28px;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    #release-title {
+      margin: 0 0 14px;
+    }
+
+    .app-section {
+      margin: 0 0 30px;
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      font-size: 21px;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+
+    .app-summary {
+      margin: -4px 0 8px;
+      color: #6e6e73;
+      font-size: 14px;
+      line-height: 1.3;
+    }
+
+    ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    li {
+      margin: 0 0 7px;
+      padding: 0;
+    }
+
+    a {
+      color: #06c;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .download-link {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .external-glyph {
+      font-size: 14px;
+    }
+
+    .footer-note {
+      max-width: 820px;
+      margin: 0 0 18px;
+    }
+
+    .footer-note:last-child {
+      margin-bottom: 0;
+    }
+
+    :focus-visible {
+      outline: 3px solid #0071e3;
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 600px) {
+      main {
+        width: min(100% - 32px, 980px);
+        padding: 36px 0 52px;
+      }
+
+      h2 {
+        margin-top: 38px;
+        font-size: 26px;
+      }
+
+      #release-title {
+        margin-top: 0;
+      }
+
+      h3 {
+        font-size: 20px;
+      }
+    }
+
+    @media (prefers-color-scheme: dark) {
+      body {
+        color: #f5f5f7;
+        background: #000;
+      }
+
+      .version-nav {
+        background: #2c2c2e;
+      }
+
+      .version-link {
+        color: #f5f5f7;
+      }
+
+      .version-link:hover {
+        background: rgb(255 255 255 / 8%);
+      }
+
+      .version-link[aria-current="page"] {
+        background: #48484a;
+        box-shadow: none;
+      }
+
+      a {
+        color: #2997ff;
+      }
+
+      .app-summary {
+        color: #a1a1a6;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <article>
+      <h2 id="release-title"></h2>
+      <p class="footer-note">To access an installer in your virtual Mac, use Devices &gt; Sharing &gt; File Sharing. To mount a disc image, use Devices &gt; CD/DVD &gt; Connect Image.</p>
+      <nav id="version-nav" class="version-nav" aria-label="Choose a macOS version"></nav>
+      <div id="downloads"></div>
+
+      <p class="footer-note">To find more apps, check out <a href="https://www.macintoshrepository.org" target="_blank" rel="noopener">Macintosh Repository</a>, <a href="https://macintoshgarden.org" target="_blank" rel="noopener">Macintosh Garden</a>, <a href="https://mavericksforever.com" target="_blank" rel="noopener">Mavericks Forever</a>, <a href="http://oldversion.com" target="_blank" rel="noopener">OldVersion.com</a>, and <a href="https://archive.org" target="_blank" rel="noopener">The Internet Archive</a>.</p>
+    </article>
+  </main>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const links = Object.freeze({
+        appleWorks: "https://archive.org/download/appleworks629_6914718a/AppleWorks%20v6.2.9%20%28691-4718-A%29%28Apple%20Computer%2C%20Inc.%29%282003%29.iso",
+        aperture2: "https://archive.org/download/691-6185-A0ZAperture_2_v2.0_Install_DVD/691-6185-A%2C0Z%2CAperture%202%20v2.0%20Install%20%28DVD%29.iso",
+        aperture214: "https://swcdn.apple.com/content/downloads/22/25/061-6334/r6zDxQxCRGzSsfDfdLNX4hJcGmS7ckVTrT/Aperture2.1.4Update.tar",
+        aperture302: "https://archive.org/download/691-6665-A0ZAperture_3_v3.0.2._Install_DVD_DVD_DL/691-6665-A%2C0Z%2CAperture%203%20v3.0.2.%20Install%20DVD%20%28DVD%20DL%29.toast",
+        aperture324: "https://swcdn.apple.com/content/downloads/62/50/041-87940-A_5T2FDM1F3B/foxkew4vj8nihgqf2s8xe6ijtprpxn6lm8/Aperture3.2.4Update.pkg",
+        aperture345: "https://updates.cdn-apple.com/2019/cert/041-90795-20191011-a9932e88-6e63-482d-aed3-451c71e10bb2/Aperture3.4.5Update.dmg",
+        aperture351: "https://archive.org/download/aperture-3.5.1_202606/Aperture%203.5.1.pkg",
+        aperture36: "https://archive.org/download/iPhoto-9.6.1/Aperture-3.6.zip",
+        finalCut: "https://archive.org/download/final-cut-studio-3-install-dvd-pro-application-2010-02/Final%20Cut%20Studio%203%20Install%20DVD%2C%20ProApplication%202010_02.zip",
+        finalCutStudio2: "https://archive.org/download/691-5983-AFinal_Cut_Studio._Install._v2.0_DVD/691-5983-A%2CFinal%20Cut%20Studio.%20Install.%20v2.0%20%28DVD%29.toast",
+        finalCutStudio2Updates: "https://www.macintoshrepository.org/26265-final-cut-studio-2",
+        garageBand605: "https://swcdn.apple.com/content/downloads/55/61/041-88142-A_718HQPHT1L/y8mv74he5acrzmqphcbhcqizex5ge99tc3/GarageBand6.0.5Update.pkg",
+        garageBand412: "https://swcdn.apple.com/content/downloads/11/29/061-4293/7yMZFBkHXyRh7FvyTbxh29TrKtqc3qW8pt/GarageBand_412.tar",
+        garageBand51: "https://swcdn.apple.com/content/downloads/56/28/041-85061-A_1NZC8IMCNQ/n6bgtrwef1r2hxeuw42yyt3f1t2x0q97da/GarageBand51.pkg",
+        iDVD704: "https://swcdn.apple.com/content/downloads/57/20/061-6152/xBbP2ts6vwmDfsfyBqHxL7hMx6WVhYkdjL/iDVD_704.tar",
+        iDVD712: "https://updates.cdn-apple.com/2019/cert/041-87792-20191017-389558f4-ab42-4067-97f2-61d9d7872d14/iDVD7.1.2Update.dmg",
+        iLife08: "https://archive.org/download/691-6251-A2ZiLife_08_v8.3_Install_Disc_DVD/691-6251-A%2C2Z%2CiLife%20%2708%20v8.3%20Install%20Disc%20%28DVD%29.toast",
+        iLife09: "https://archive.org/download/691-6328-A2ZiLife_09_v9.0._Install_DVD_DVD_DL/691-6328-A%2C2Z%2CiLife%20%2709%20v9.0.%20Install%20DVD%20%28DVD%20DL%29.iso",
+        iLife11: "https://archive.org/download/iLife_11_Retail/iLife_11_Retail.iso",
+        iLife13: "https://archive.org/download/ilife13/iLife%20%2713.dmg",
+        iMovie714: "https://swcdn.apple.com/content/downloads/57/29/061-4953/xpS92QFbX9v96WF9D9vYH7SzGRxKB4t7rL/iMovie_714.tar",
+        iMovie806: "https://swcdn.apple.com/content/downloads/03/07/041-85068-A_8WN3H3ROS2/ijk4j51iwvlg3i2kdm40kmta3jgaiyjyeg/iMovie_806.pkg",
+        iMovie904: "https://swcdn.apple.com/content/downloads/09/28/041-85066-A_H3RL0ZUGUN/p81wcrfams2iklj7mv9ghd3j0ecyiyu1kb/iMovie9.0.4Update.pkg",
+        iMovie909: "https://updates.cdn-apple.com/2019/cert/041-98154-20191017-1fbef983-8d87-49af-83b1-edecc007ce2e/iMovie9.0.9Update.dmg",
+        iPhoto715: "https://swcdn.apple.com/content/downloads/52/58/061-5569/cHPS9sSK8xnNz96PP3kwLhx5r4rL53ZhKz/iPhoto_715.tar",
+        iPhoto812: "https://swcdn.apple.com/content/downloads/63/07/041-85134-A_LOFT506JQK/5piymlwjkc90p5auwp8lqt6cp1lj7rywin/iPhoto_812.pkg",
+        iPhoto91: "https://updates.cdn-apple.com/2019/cert/041-87770-20191017-32c2cf49-0480-49ae-9250-d99010edd040/iPhoto9.1Update.dmg",
+        iPhoto943: "https://updates.cdn-apple.com/2019/cert/041-88862-20191011-3aa2aad5-beca-40f9-86c6-cfed8e591758/iPhoto9.4.3Update.dmg",
+        iPhoto961: "https://archive.org/download/iPhoto-9.6.1/iPhoto-9.6.1.zip",
+        iWeb204: "https://swcdn.apple.com/content/downloads/20/40/061-4806/xwzkkwCCnT2hmLTQWqC8tCCFr8hTq4dmzd/iWeb_204.tar",
+        iWeb303: "https://download.info.apple.com/Mac_OS_X/041-4911.20110215.W3B3r/iWeb303.dmg",
+        iWeb304: "https://swcdn.apple.com/content/downloads/11/30/041-87898-A_WQQDSCMZXF/utsc7cud1zr7w7poc25wn594w9p8csx0h5/iWeb_304.pkg",
+        iWork09: "https://archive.org/download/i-work-09-install-dvd/iWork%20%2709%20Install%20DVD.iso",
+        iWorkLegacyUpdates: "https://www.macintoshrepository.org/13568-iwork-05-06-08-09-",
+        iWork91: "https://download.info.apple.com/Mac_OS_X/041-0467.20110720.Mgt6Y/iWork9.1Update.dmg",
+        iWork93: "https://updates.cdn-apple.com/2019/cert/041-88015-20191017-af1b71b1-b454-4779-93ab-ed228dc830b9/iWork_9.3_Update.dmg",
+        keynote622: "https://old.mac.gdn/apps/Keynote_6.2.2.dmg",
+        keynote662: "https://archive.org/download/keynote-6.6.2/Keynote_6.6.2.dmg?cnt=0",
+        keynote2017: "https://archive.org/download/keynote_202103/Keynote.zip",
+        numbers322: "https://old.mac.gdn/apps/Numbers_3.2.2.dmg",
+        numbers2017: "https://archive.org/download/keynote_202103/Numbers.zip",
+        pages522: "https://old.mac.gdn/apps/Pages_5.2.2.dmg",
+        pages562: "https://archive.org/download/pages-5.6.2/Pages_5.6.2.dmg?cnt=0",
+        pages2017: "https://archive.org/download/keynote_202103/Pages.zip",
+        pages111: "https://archive.org/download/pages-11.1/Pages-11.1.dmg",
+        pages2020: "https://archive.org/download/iWork2020Suite/Pages.zip",
+        keynote2020: "https://archive.org/download/iWork2020Suite/Keynote.zip",
+        numbers2020: "https://archive.org/download/iWork2020Suite/Numbers.zip",
+        logic918: "https://swcdn.apple.com/content/downloads/41/33/041-87971-A_IBWZ1BLJPL/xrxxzu0rf0dt2lcb00kv77udospxkf4cr6/LogicPro9.1.8Update.pkg",
+        logicStudio1: "https://www.macintoshrepository.org/22131-logic-studio-v1-0-install-2007-dvd-dl-",
+        logicStudio: "https://archive.org/download/logic-studio-9/Logic%20Studio%20Install.dmg",
+        logicPro802: "https://swcdn.apple.com/content/downloads/22/32/022-3851/GdNgWvvRFv57MwPx7BF5SBjmhgjbrZ86DV/LogicPro8.0.2Update.tar",
+        logicPro1024: "https://archive.org/download/lpx-1024/LPX1024.zip",
+        logicPro1074: "https://archive.org/download/logic-pro-trials/LogicProTrial_10.7.4%28macOS11.5%29_36c558ea45b75a47c908fb74e8193db3.dmg",
+        mainStage102: "https://swcdn.apple.com/content/downloads/46/58/061-4006/pHXjCxN9897ckkgGmSGqCCnfqWwNyCbmS9/MainStageUpdate1.0.2.tar",
+        mainStage213: "https://swcdn.apple.com/content/downloads/25/57/041-85065-A_XVLD1PISVU/ldvmxoiqtiu2slvpgyic5wlmixxjaim052/MainStage2.1.3Update.pkg",
+        proApps201002: "https://download.info.apple.com/Mac_OS_X/061-8474.20100915.wtoKR/ProApplicationsUpdate2010-02.dmg",
+        soundtrackPro202: "https://swcdn.apple.com/content/downloads/46/15/061-3772/kjhdKtDdbNQWmnX8hmSgSdyMNcvxf6LPp4/SoundtrackPro202Update.tar",
+        finalCut1014: "https://secure-appldnld.apple.com/Final_Cut_Pro_X/031-02980.20141202.Jgt44/FinalCutProTrial10.1.4.dmg",
+        finalCut1023: "https://secure-appldnld.apple.com/Final_Cut_Pro_X/031-43177.20160129.QERFT/FinalCutProTrial10.2.3.dmg",
+        finalCut1034: "https://secure-appldnld.apple.com/Final_Cut_Pro_X/031-13391.20170522.164CEE1F-52A7-4829-8F49-810B78A12A2B/FinalCutProTrial10.3.4.dmg",
+        finalCut104: "https://secure-appldnld.apple.com/Final_Cut_Pro_X/091-00662.20171128.164CEE1F-52A7-4829-8F49-810B78A12A2B/FinalCutProTrial10.4.dmg",
+        finalCut10410: "https://secure-appldnld.apple.com/Final_Cut_Pro_X/001-47214-20200922-c2f15b72-6e01-4a64-844c-b940e0a0c4ae/FinalCutProXTrial10.4.10.dmg",
+        finalCut1054: "https://secure-appldnld.apple.com/Final_Cut_Pro_X/071-62955-20210702-B0EAC2CA-E28D-40AE-8BFA-E8C0D6551DE2/FinalCutProTrial.dmg",
+        finalCut1065: "https://web.archive.org/web/20221228120213if_/https://secure-appldnld.apple.com/Final_Cut_Pro_X/012-94751-20221024-4D0F1E34-DC43-4216-9FF6-F6C186A95201/FinalCutProTrial.dmg",
+        nonMetalCompressor444: "https://archive.org/download/apple-apps-for-non-metal-macs/Compressor-4.4.4.pkg?cnt=0",
+        nonMetalFinalCut1046: "https://archive.org/download/apple-apps-for-non-metal-macs/Final_Cut_Pro-10.4.6.pkg?cnt=0",
+        nonMetalGarageBand1035: "https://archive.org/download/apple-apps-for-non-metal-macs/GarageBand-10.3.5.pkg?cnt=0",
+        nonMetalKeynote91: "https://archive.org/download/apple-apps-for-non-metal-macs/Keynote-9.1.pkg?cnt=0",
+        nonMetalLogic1048: "https://archive.org/download/apple-apps-for-non-metal-macs/Logic_Pro-10.4.8.pkg?cnt=0",
+        nonMetalMainStage344: "https://archive.org/download/apple-apps-for-non-metal-macs/MainStage-3.4.4.pkg?cnt=0",
+        nonMetalMotion543: "https://archive.org/download/apple-apps-for-non-metal-macs/Motion-5.4.3.pkg?cnt=0",
+        nonMetalNumbers61: "https://archive.org/download/apple-apps-for-non-metal-macs/Numbers-6.1.pkg?cnt=0",
+        nonMetalPages81: "https://archive.org/download/apple-apps-for-non-metal-macs/Pages-8.1.pkg?cnt=0",
+        nonMetalIMovie10112: "https://archive.org/download/apple-apps-for-non-metal-macs/iMovie-10.1.12.pkg?cnt=0",
+        garageBand2017: "https://archive.org/download/imovie_202103/GarageBand.zip",
+        garageBand1003: "https://archive.org/download/garageband-10.0.3/GarageBand_10.0.3.dmg?cnt=0",
+        iMovie2017: "https://archive.org/download/imovie_202103/iMovie.zip",
+        iMovie1016: "https://archive.org/download/iMovie_10.1.6/iMovie_10.1.6.dmg?cnt=0",
+        garageBand1046: "https://archive.org/download/garageband-10-4-6/GarageBand_10.4.6.tar.bz2",
+        iMovie2020: "https://archive.org/download/iLife2020Suite/iMovie.zip",
+        xcodeArchive: "https://archive.org/download/xcode_old_versions/"
+      });
+
+      const releases = Object.freeze([
+        ["10.4", "Mac OS X Tiger"],
+        ["10.5", "Mac OS X Leopard"],
+        ["10.6", "Mac OS X Snow Leopard"],
+        ["10.7", "Mac OS X Lion"],
+        ["10.8", "OS X Mountain Lion"],
+        ["10.9", "OS X Mavericks"],
+        ["10.10", "OS X Yosemite"],
+        ["10.11", "OS X El Capitan"],
+        ["10.12", "macOS Sierra"],
+        ["10.13", "macOS High Sierra"],
+        ["10.14", "macOS Mojave"],
+        ["10.15", "macOS Catalina"],
+        ["11", "macOS Big Sur"]
+      ].map(([version, name]) => Object.freeze({version, name})));
+
+      const xcode = Object.freeze({
+        "10.4": ["Xcode 2.5", `${links.xcodeArchive}xcode_2.5_8m2558_developerdvd.dmg`],
+        "10.5": ["Xcode 3.1.4", `${links.xcodeArchive}xcode_3.1.4_2809_developerdvd.dmg`],
+        "10.6": ["Xcode 3.2.6", `${links.xcodeArchive}xcode_3.2.6_and_ios_sdk_4.3.dmg`],
+        "10.7": ["Xcode 4.6.3", `${links.xcodeArchive}xcode_4.6.3.dmg`],
+        "10.8": ["Xcode 5.1.1", `${links.xcodeArchive}xcode_5.1.1.dmg`],
+        "10.9": ["Xcode 6.2", "https://download.developer.apple.com/Developer_Tools/Xcode_6.2/Xcode_6.2.dmg"],
+        "10.10": ["Xcode 7.2.1", "https://download.developer.apple.com/Developer_Tools/Xcode_7.2.1/Xcode_7.2.1.dmg"],
+        "10.11": ["Xcode 8.2.1", "https://download.developer.apple.com/Developer_Tools/Xcode_8.2.1/Xcode_8.2.1.xip"],
+        "10.12": ["Xcode 9.2", "https://download.developer.apple.com/Developer_Tools/Xcode_9.2/Xcode_9.2.xip"],
+        "10.13": ["Xcode 10.1", "https://download.developer.apple.com/Developer_Tools/Xcode_10.1/Xcode_10.1.xip"],
+        "10.14": ["Xcode 11.3.1", "https://download.developer.apple.com/Developer_Tools/Xcode_11.3.1/Xcode_11.3.1.xip"],
+        "10.15": ["Xcode 12.4", "https://download.developer.apple.com/Developer_Tools/Xcode_12.4/Xcode_12.4.xip"],
+        "11": ["Xcode 13.2.1", "https://download.developer.apple.com/Developer_Tools/Xcode_13.2.1/Xcode_13.2.1.xip"]
+      });
+
+      const item = (label, href) => ({label, href});
+      const section = (title, items, summary = "") => ({title, items, summary});
+
+      function iWorkFor(version) {
+        if (version === "10.4") return section("iWork ’09", [item("Download iWork ’09", links.iWork09), item("Download iWork 9.0.3 Update", links.iWorkLegacyUpdates)]);
+        if (version === "10.5") return section("iWork ’09", [item("Download iWork ’09", links.iWork09), item("Download iWork 9.0.5 Update", links.iWorkLegacyUpdates)]);
+        if (version === "10.6") return section("iWork ’09", [item("Download iWork ’09", links.iWork09), item("Download iWork 9.1 Update", links.iWork91)]);
+        if (["10.7", "10.8", "10.9", "10.10", "10.11", "10.12", "10.13", "10.14"].includes(version)) return section("iWork ’09", [item("Download iWork ’09", links.iWork09), item("Download iWork 9.3 Update", links.iWork93)]);
+        return null;
+      }
+
+      function currentIWorkFor(version) {
+        if (version === "10.9") {
+          return section("iWork", [
+            item("Download Pages 5.2.2", links.pages522),
+            item("Download Numbers 3.2.2", links.numbers322),
+            item("Download Keynote 6.2.2", links.keynote622)
+          ]);
+        }
+        if (["10.10", "10.11"].includes(version)) {
+          return section("iWork", [
+            item("Download Pages 5.6.2", links.pages562),
+            item("Download Numbers 3.2.2", links.numbers322),
+            item("Download Keynote 6.6.2", links.keynote662)
+          ]);
+        }
+        if (version === "10.12") {
+          return section("iWork", [
+            item("Download Pages 6.3.1", links.pages2017),
+            item("Download Numbers 4.3.1", links.numbers2017),
+            item("Download Keynote 7.3.1", links.keynote2017)
+          ]);
+        }
+        if (["10.13", "10.14"].includes(version)) {
+          return section("iWork", [
+            item("Download Pages 8.1", links.nonMetalPages81),
+            item("Download Numbers 6.1", links.nonMetalNumbers61),
+            item("Download Keynote 9.1", links.nonMetalKeynote91)
+          ]);
+        }
+        if (version === "10.15") {
+          return section("iWork", [
+            item("Download Pages 10.3.9", links.pages2020),
+            item("Download Numbers 10.3.9", links.numbers2020),
+            item("Download Keynote 10.3.9", links.keynote2020)
+          ]);
+        }
+        if (version === "11") {
+          return section("iWork", [
+            item("Download Pages 11.1", links.pages111),
+            item("Download Numbers 10.3.9", links.numbers2020),
+            item("Download Keynote 10.3.9", links.keynote2020)
+          ]);
+        }
+        return null;
+      }
+
+      function iLifeFor(version) {
+        if (version === "10.4") {
+          return section("iLife ’08", [
+            item("Download iLife ’08", links.iLife08),
+            item("Download iMovie 7.1.4 Update", links.iMovie714),
+            item("Download iPhoto 7.1.5 Update", links.iPhoto715),
+            item("Download GarageBand 4.1.2 Update", links.garageBand412),
+            item("Download iDVD 7.0.4 Update", links.iDVD704),
+            item("Download iWeb 2.0.4 Update", links.iWeb204)
+          ]);
+        }
+        if (version === "10.5") {
+          return section("iLife ’09", [
+            item("Download iLife ’09", links.iLife09),
+            item("Download iMovie 8.0.6 Update", links.iMovie806),
+            item("Download iPhoto 8.1.2 Update", links.iPhoto812),
+            item("Download GarageBand 5.1 Update", links.garageBand51),
+            item("Download iDVD 7.0.4 Update", links.iDVD704),
+            item("Download iWeb 3.0.3 Update", links.iWeb303)
+          ]);
+        }
+        if (["10.15", "11"].includes(version)) return null;
+        const finalUpdates = [
+          item("Download GarageBand 6.0.5 Update", links.garageBand605),
+          item("Download iDVD 7.1.2 Update", links.iDVD712),
+          item("Download iWeb 3.0.4 Update", links.iWeb304)
+        ];
+        if (version === "10.6") {
+          return section("iLife ’11", [item("Download iLife ’11", links.iLife11), item("Download iMovie 9.0.4 Update", links.iMovie904), item("Download iPhoto 9.1 Update", links.iPhoto91), ...finalUpdates]);
+        }
+        if (["10.7", "10.8"].includes(version)) {
+          return section("iLife ’11", [item("Download iLife ’11", links.iLife11), item("Download iMovie 9.0.9 Update", links.iMovie909), item("Download iPhoto 9.4.3 Update", links.iPhoto943), ...finalUpdates]);
+        }
+        const items = [item("Download iLife ’11", links.iLife11), item("Download iMovie 9.0.9 Update", links.iMovie909)];
+        if (version !== "10.9") items.push(item("Download iPhoto 9.6.1", links.iPhoto961));
+        return section("iLife ’11", [...items, ...finalUpdates]);
+      }
+
+      function currentILifeFor(version) {
+        const iLife2013 = item("Download iPhoto 9.5, iMovie 10.0, and GarageBand 10.0", links.iLife13);
+        if (version === "10.9") return section("iLife", [iLife2013, item("Download GarageBand 10.0.3", links.garageBand1003)]);
+        if (version === "10.10") return section("iLife", [iLife2013]);
+        if (version === "10.11") return section("iLife", [iLife2013, item("Download iMovie 10.1.6", links.iMovie1016)]);
+        if (version === "10.12") {
+          return section("iLife", [item("Download iMovie 10.1.8", links.iMovie2017), item("Download GarageBand 10.2.0", links.garageBand2017)]);
+        }
+        if (["10.13", "10.14"].includes(version)) {
+          return section("iLife", [item("Download iMovie 10.1.12", links.nonMetalIMovie10112), item("Download GarageBand 10.3.5", links.nonMetalGarageBand1035)]);
+        }
+        if (version === "10.15") {
+          return section("iLife", [item("Download iMovie 10.2.2", links.iMovie2020), item("Download GarageBand 10.3.5", links.nonMetalGarageBand1035)]);
+        }
+        if (version === "11") {
+          return section("iLife", [item("Download iMovie 10.2.2", links.iMovie2020), item("Download GarageBand 10.4.6", links.garageBand1046)]);
+        }
+        return null;
+      }
+
+      function mergeILifeItems(legacy, current) {
+        const items = [...legacy.items, ...current.items];
+        const ordered = [];
+        const used = new Set();
+        const take = predicate => {
+          items.forEach(download => {
+            if (!used.has(download) && predicate(download.label)) {
+              ordered.push(download);
+              used.add(download);
+            }
+          });
+        };
+        take(label => label === "Download iLife ’11");
+        take(label => label === "Download iPhoto 9.6.1");
+        take(label => label.startsWith("Download iPhoto 9.5,"));
+        take(label => label.includes("iMovie"));
+        take(label => label.includes("iPhoto"));
+        take(label => label.includes("GarageBand"));
+        take(label => label.includes("iDVD"));
+        take(label => label.includes("iWeb"));
+        take(() => true);
+        return ordered;
+      }
+
+      function apertureFor(version) {
+        if (version === "10.4") return section("Aperture", [item("Download Aperture 2", links.aperture2), item("Download Aperture 2.1.4 Update", links.aperture214)]);
+        if (["10.15", "11"].includes(version)) return null;
+        if (version === "10.5") return section("Aperture", [item("Download Aperture 3", links.aperture302)]);
+        if (version === "10.6") return section("Aperture", [item("Download Aperture 3", links.aperture302), item("Download Aperture 3.2.4 Update", links.aperture324)]);
+        if (["10.7", "10.8"].includes(version)) return section("Aperture", [item("Download Aperture 3", links.aperture302), item("Download Aperture 3.4.5 Update", links.aperture345)]);
+        if (version === "10.9") return section("Aperture", [item("Download Aperture 3.5.1", links.aperture351)]);
+        return section("Aperture", [item("Download Aperture 3.6", links.aperture36)]);
+      }
+
+      function proVideoAppsFor(version) {
+        const versions = {
+          "10.9": ["10.1.4", links.finalCut1014],
+          "10.10": ["10.2.3", links.finalCut1023],
+          "10.11": ["10.3.4", links.finalCut1034],
+          "10.12": ["10.4", links.finalCut104],
+          "11": ["10.6.5", links.finalCut1065]
+        };
+        const items = [];
+        if (version === "10.13") {
+          items.push(item("Download Final Cut Pro 10.4.6", links.nonMetalFinalCut1046));
+        } else if (version === "10.14") {
+          items.push(item("Download Final Cut Pro 10.4.10 Trial", links.finalCut10410));
+        } else if (version === "10.15") {
+          items.push(item("Download Final Cut Pro 10.5.4 Trial", links.finalCut1054));
+        } else {
+          const compatible = versions[version];
+          if (compatible) items.push(item(`Download Final Cut Pro ${compatible[0]} Trial`, compatible[1]));
+        }
+        if (["10.13", "10.14", "10.15"].includes(version)) items.push(item("Download Motion 5.4.3", links.nonMetalMotion543));
+        if (["10.13", "10.14", "10.15"].includes(version)) items.push(item("Download Compressor 4.4.4", links.nonMetalCompressor444));
+        return items.length ? section("Pro Video Apps", items) : null;
+      }
+
+      function proAudioAppsFor(version) {
+        const items = [];
+        if (["10.10", "10.11", "10.12"].includes(version)) items.push(item("Download Logic Pro X 10.2.4", links.logicPro1024));
+        if (["10.13", "10.14", "10.15"].includes(version)) items.push(item("Download Logic Pro X 10.4.8", links.nonMetalLogic1048));
+        if (version === "11") items.push(item("Download Logic Pro 10.7.4 Trial", links.logicPro1074));
+        if (["10.13", "10.14", "10.15"].includes(version)) items.push(item("Download MainStage 3.4.4", links.nonMetalMainStage344));
+        return items.length ? section("Pro Audio Apps", items) : null;
+      }
+
+      function sectionsFor(version) {
+        const [xcodeName, xcodeURL] = xcode[version];
+        const result = [];
+        const iWork = iWorkFor(version);
+        if (iWork) result.push(iWork);
+        const currentIWork = currentIWorkFor(version);
+        if (currentIWork) result.push(currentIWork);
+        if (["10.4", "10.5", "10.6"].includes(version)) result.push(section("AppleWorks", [item("Download AppleWorks 6.2.9", links.appleWorks)]));
+        const iLife = iLifeFor(version);
+        const currentILife = currentILifeFor(version);
+        if (iLife && currentILife) {
+          result.push(section("iLife", mergeILifeItems(iLife, currentILife)));
+        } else if (iLife) {
+          result.push(iLife);
+        } else if (currentILife) {
+          result.push(currentILife);
+        }
+        const aperture = apertureFor(version);
+        if (aperture) result.push(aperture);
+        if (version === "10.4") {
+          result.push(section(
+            "Final Cut Studio",
+            [
+              item("Download Final Cut Studio 2", links.finalCutStudio2),
+              item("Download Pro Applications Update 2008-05 and Final Cut Pro 6.0.6 Update", links.finalCutStudio2Updates)
+            ],
+            "Contains Final Cut Pro 6, Motion 3, Soundtrack Pro 2, DVD Studio Pro 4, Color 1, Compressor 3, Cinema Tools 4, and Qmaster 3"
+          ));
+          result.push(section(
+            "Logic Studio",
+            [
+              item("Download Logic Studio 1", links.logicStudio1),
+              item("Download Logic Pro 8.0.2 Update", links.logicPro802),
+              item("Download MainStage 1.0.2 Update", links.mainStage102),
+              item("Download Soundtrack Pro 2.0.2 Update", links.soundtrackPro202)
+            ],
+            "Contains Logic Pro 8, MainStage, and Soundtrack Pro 2"
+          ));
+        }
+        if (["10.5", "10.6", "10.7", "10.8", "10.9", "10.10", "10.11", "10.12"].includes(version)) {
+          result.push(section(
+            "Final Cut Studio",
+            [item("Download Final Cut Studio 3", links.finalCut), item("Download Pro Applications Update 2010-02", links.proApps201002)],
+            "Contains Final Cut Pro 7, Motion 4, Soundtrack Pro 3, DVD Studio Pro 4, Color 1.5, Compressor 3, Cinema Tools 4.5, and Qmaster 3"
+          ));
+          const logicItems = [item("Download Logic Studio 2", links.logicStudio)];
+          if (version !== "10.5") logicItems.push(item("Download Logic Pro 9.1.8 Update", links.logic918), item("Download MainStage 2.1.3 Update", links.mainStage213));
+          result.push(section("Logic Studio", logicItems, "Contains Logic Pro 9, MainStage 2, and Soundtrack Pro 3"));
+        }
+        const proVideoApps = proVideoAppsFor(version);
+        if (proVideoApps) result.push(proVideoApps);
+        const proAudioApps = proAudioAppsFor(version);
+        if (proAudioApps) result.push(proAudioApps);
+        result.push(section("Xcode", [item(`Download ${xcodeName}`, xcodeURL)]));
+        return result;
+      }
+
+      const nav = document.getElementById("version-nav");
+      const title = document.getElementById("release-title");
+      const downloads = document.getElementById("downloads");
+
+      function releaseURL(version) {
+        const url = new URL(window.location.href);
+        url.search = "";
+        url.hash = "";
+        url.searchParams.set("os", version);
+        return url;
+      }
+
+      function createNav() {
+        releases.forEach(release => {
+          const link = document.createElement("a");
+          link.className = "version-link";
+          link.href = releaseURL(release.version).href;
+          link.dataset.version = release.version;
+          link.textContent = release.version;
+          link.addEventListener("click", event => {
+            if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            history.pushState({os: release.version}, "", link.href);
+            render(release.version);
+          });
+          nav.append(link);
+        });
+      }
+
+      function sectionElement(data) {
+        const appSection = document.createElement("section");
+        appSection.className = "app-section";
+        const heading = document.createElement("h3");
+        heading.textContent = data.title;
+        const summary = document.createElement("p");
+        summary.className = "app-summary";
+        summary.textContent = data.summary;
+        const list = document.createElement("ul");
+        data.items.forEach(download => {
+          const listItem = document.createElement("li");
+          const link = document.createElement("a");
+          link.className = "download-link";
+          link.href = download.href;
+          link.target = "_blank";
+          link.rel = "noopener";
+          const label = document.createElement("span");
+          label.textContent = download.label;
+          const externalGlyph = document.createElement("span");
+          externalGlyph.className = "external-glyph";
+          externalGlyph.setAttribute("aria-hidden", "true");
+          externalGlyph.textContent = "↗";
+          link.append(label, externalGlyph);
+          listItem.append(link);
+          list.append(listItem);
+        });
+        appSection.append(heading);
+        if (data.summary) appSection.append(summary);
+        appSection.append(list);
+        return appSection;
+      }
+
+      function render(version) {
+        const release = releases.find(item => item.version === version) || releases[0];
+        const releaseName = `${release.name} ${release.version}`;
+        title.textContent = releaseName;
+        document.title = `${releaseName} apps`;
+        downloads.replaceChildren(...sectionsFor(release.version).map(sectionElement));
+        nav.querySelectorAll(".version-link").forEach(link => {
+          if (link.dataset.version === release.version) {
+            link.setAttribute("aria-current", "page");
+            link.scrollIntoView({block: "nearest", inline: "center"});
+          } else {
+            link.removeAttribute("aria-current");
+          }
+        });
+      }
+
+      function requestedVersion() {
+        const value = new URLSearchParams(location.search).get("os");
+        if (!value) return releases[0].version;
+        const normalized = value.trim().replace(/^mac(?:os)?\s*/i, "");
+        const exact = releases.find(release => release.version === normalized);
+        if (exact) return exact.version;
+        const compatible = releases.find(release => normalized.startsWith(`${release.version}.`));
+        return compatible ? compatible.version : releases[0].version;
+      }
+
+      addEventListener("popstate", () => render(requestedVersion()));
+      createNav();
+      render(requestedVersion());
+    })();
+  </script>
+</body>
+</html>
