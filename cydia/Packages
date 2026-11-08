@@ -167,6 +167,31 @@ SHA256: 435ce1dc76b9e18b1547c77b84e2cf33ffe40a16be63e366f181d14709a41aa0
 
 Package: com.mac.virtual
 Name: Virtual Mac
+Version: 2:1.2.4+617.1f873e57cc
+Architecture: all
+Description: People have dreamed of running macOS on iPad for more than a decade.
+ Today, that dream comes true. With Virtual Mac, iPad finally breaks free from
+ iPadOS, enabling pro apps like Xcode, Terminal, Final Cut Pro, Logic Pro, and
+ Pixelmator Pro to run directly on device.
+ Requires iPad Pro (M1, M2) or iPad Air (M1) running iPadOS 14 up to 16.3.1,
+ or iPhone 14 Pro and iPhone 14 Pro Max running iOS 16 up to 16.3.1.
+Maintainer: Virtual Mac
+Author: Virtual Mac
+Icon: https://raw.githubusercontent.com/nfzerox/VirtualMacOniPad/main/VirtualMac/assets/VirtualMac.png
+Section: Utilities
+Priority: optional
+Installed-Size: 104088
+Depends: firmware (>= 14.5), firmware (<< 16.4), ellekit | org.coolstar.libhooker
+Tag: role::enduser
+SileoDepiction: https://nfzerox.github.io/cydia/depictions/com.mac.virtual/depiction.json
+Filename: debs/VirtualMac_1.2.4.deb
+Size: 20983912
+MD5sum: dc2a4181953899239e9a9cfc08bb7368
+SHA1: 9d07b919b176a060e0442639bf89310f7e47ed97
+SHA256: d8765adda6257fa7712aeae126c7992c952f151519375b0224520ecfea50a078
+
+Package: com.mac.virtual
+Name: Virtual Mac
 Version: 2:1.2+565.799fc13aff
 Architecture: all
 Description: People have dreamed of running macOS on iPad for more than a decade.
