@@ -215,7 +215,7 @@ SHA256: 48c1d0beec6bc5558d925a844f3a1a21b80aaa124d4566a455b9816db12df5e5
 
 Package: com.skyglow.tlsfix
 Name: TLSFix
-Version: 1.1
+Version: 1.3
 Architecture: iphoneos-arm
 Description: Fixes SSL/TLS protocols and communications from iPhoneOS 2 to iOS 9, so that these devices can talk to any modern cypher-enabled server or service again.
 Depends: mobilesubstrate
@@ -223,9 +223,9 @@ Author: nfzerox, Requis
 Maintainer: nfzerox, Requis
 Section: Tweaks
 Conflicts: com.tlsfix
-Installed-Size: 6700
-Filename: debs/com.skyglow.tlsfix_1.1.deb
-Size: 3311252
-MD5sum: ba9af608830dd02cfc01bf92c95b873c
-SHA1: 574fb87a899fba9d85f5928961baed13a7991315
-SHA256: 2ab67fb3adeafe25bf12bd8502287e55294374a5e06366a22d0a0faf96d864e0
+Installed-Size: 6704
+Filename: debs/com.skyglow.tlsfix_1.3.deb
+Size: 3325538
+MD5sum: 6b5caaa75d8d6f21489544a6186eee92
+SHA1: ae7f8306f2a529260f8ea38e11cffaf22aff808d
+SHA256: ca2f6bb470c6639fe3db482e8b417d1d1ac503821c372431d716c628e018cb94

@@ -300,6 +300,7 @@
         iMovie1016: "https://archive.org/download/iMovie_10.1.6/iMovie_10.1.6.dmg?cnt=0",
         garageBand1046: "https://archive.org/download/garageband-10-4-6/GarageBand_10.4.6.tar.bz2",
         iMovie2020: "https://archive.org/download/iLife2020Suite/iMovie.zip",
+        pixelmator341: "https://web.archive.org/web/20151222171940if_/http://pixelmator-download.s3.amazonaws.com/other/PixelmatorMacLife.zip",
         xcodeArchive: "https://archive.org/download/xcode_old_versions/"
       });
 
@@ -570,6 +571,9 @@
         if (proVideoApps) result.push(proVideoApps);
         const proAudioApps = proAudioAppsFor(version);
         if (proAudioApps) result.push(proAudioApps);
+        if (["10.9", "10.10", "10.11", "10.12", "10.13", "10.14"].includes(version)) {
+          result.push(section("Pixelmator", [item("Download Pixelmator 3.4.1", links.pixelmator341)]));
+        }
         result.push(section("Xcode", [item(`Download ${xcodeName}`, xcodeURL)]));
         return result;
       }
